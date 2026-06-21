@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ordem Paranormal RPG</title>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-text-ordem">ORDEM</div>
+        <div class="logo-text-paranormal">PARANORMAL</div>
+        <div class="logo-text-rpg">RPG</div>
+      </div>
+
+      <div class="character-card">
+        <div class="char-edit-avatar" id="btn-edit-avatar" title="Mudar Foto">
+          <svg class="gear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <img id="char-avatar-img" src="/src/avatar.png" alt="Avatar" class="char-bg-img" onerror="this.style.display='none'">
+        <div class="char-overlay">
+          <h3 id="char-name-val" class="char-name" contenteditable="true" spellcheck="false" data-placeholder="Nome...">Asuna</h3>
+          <p class="char-class">Combatente</p>
+          <p class="char-origin">Inventor Paranormal</p>
+          <div class="char-nex-row">
+            <span class="nex-lbl">NEX</span>
+            <div class="nex-bar-bg"><div class="nex-bar-fill" style="width: 80%;"></div></div>
+            <span class="nex-val">80 %</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><path d="M12 2v20 M2 12h20 M4.9 4.9l14.2 14.2 M4.9 19.1l14.2-14.2"/><circle cx="12" cy="12" r="4"/></svg> DASHBOARD</a>
+        <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 3L14.5 9.5 21 12 14.5 14.5 12 21 9.5 14.5 3 12 9.5 9.5Z"/><circle cx="12" cy="12" r="3"/></svg> PERÍCIAS</a>
+        <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 4l6-2-2 6-8 8-4-4 8-8z"/><path d="M10 20l-6 2 2-6 8-8 4 4-8 8z"/></svg> COMBATE</a>
+        <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/><path d="M12 12v2"/></svg> INVENTÁRIO</a>
+        <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 4v16 M4 12h16"/></svg> RITUAIS</a>
+        <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/><path d="M16 13l-4 4-2-2"/></svg> ANOTAÇÕES</a>
+        <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="12" x2="15" y2="15"/><line x1="4" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="20" y2="12"/></svg> HISTÓRICO</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <svg viewBox="0 0 50 50" class="footer-sigil"><polygon points="25,2 45,12 45,38 25,48 5,38 5,12" fill="none" stroke="#e61c1c" stroke-width="1.5"/><polygon points="25,8 38,15 38,35 25,42 12,35 12,15" fill="none" stroke="#e61c1c" stroke-width="1" opacity="0.6"/><line x1="25" y1="2" x2="25" y2="48" stroke="#e61c1c" stroke-width="1.5"/><path d="M 22,25 L 25,20 L 28,25 L 25,30 Z" fill="none" stroke="#e61c1c" stroke-width="1.5"/><line x1="5" y1="12" x2="45" y2="38" stroke="#e61c1c" stroke-width="1" opacity="0.3"/><line x1="5" y1="38" x2="45" y2="12" stroke="#e61c1c" stroke-width="1" opacity="0.3"/></svg>
+        <p class="footer-title">ORDEM PARANORMAL</p>
+        <p class="footer-sub">ORDEM, REALITAS, VERITAS.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      
+      <header class="top-header-new">
+        <div class="header-stats-area">
+          <div class="h-field-group">
+            <svg class="h-sigil" viewBox="0 0 100 100" width="35" height="35"><circle cx="50" cy="50" r="16" fill="none" stroke="#e61c1c" stroke-width="2"/><circle cx="50" cy="50" r="24" fill="none" stroke="#e61c1c" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/><line x1="50" y1="10" x2="50" y2="34" stroke="#e61c1c" stroke-width="2"/><line x1="50" y1="66" x2="50" y2="90" stroke="#e61c1c" stroke-width="2"/><line x1="10" y1="50" x2="34" y2="50" stroke="#e61c1c" stroke-width="2"/><line x1="66" y1="50" x2="90" y2="50" stroke="#e61c1c" stroke-width="2"/><line x1="30" y1="30" x2="38" y2="38" stroke="#e61c1c" stroke-width="1.5"/><line x1="70" y1="70" x2="62" y2="62" stroke="#e61c1c" stroke-width="1.5"/><line x1="30" y1="70" x2="38" y2="62" stroke="#e61c1c" stroke-width="1.5"/><line x1="70" y1="30" x2="62" y2="38" stroke="#e61c1c" stroke-width="1.5"/><circle cx="50" cy="50" r="4" fill="#e61c1c"/></svg>
+            <div class="h-field"><span class="h-label">PERSONAGEM</span><span id="char-name-head" class="h-val" contenteditable="true" spellcheck="false" data-placeholder="Nome...">Asuna</span></div>
+          </div>
+          <div class="h-divider"></div>
+          <div class="h-field"><span class="h-label">CLASSE</span><span id="char-class-head" class="h-val" contenteditable="true" spellcheck="false" data-placeholder="Classe...">Combatente</span></div>
+          <div class="h-divider"></div>
+          <div class="h-field"><span class="h-label">ORIGEM</span><span id="char-origin-head" class="h-val" contenteditable="true" spellcheck="false" data-placeholder="Origem...">Inventor Paranormal</span></div>
+          <div class="h-divider"></div>
+          <div class="h-field"><span class="h-label">TRILHA</span><span id="char-trail-head" class="h-val" contenteditable="true" spellcheck="false" data-placeholder="Trilha...">Guerreiro</span></div>
+        </div>
+
+        <div class="header-nex-box">
+          <svg viewBox="0 0 100 100" width="38" height="38"><circle cx="50" cy="50" r="38" fill="none" stroke="#521515" stroke-width="1.5"/><circle cx="50" cy="50" r="44" fill="none" stroke="#e61c1c" stroke-width="1" stroke-dasharray="2 6" opacity="0.3"/><polygon points="50,85 15,35 85,35" fill="none" stroke="#e61c1c" stroke-width="1.5" opacity="0.8"/><polygon points="15,65 85,65 50,15" fill="none" stroke="#e61c1c" stroke-width="1.5" opacity="0.8"/><polygon points="50,35 65,55 50,75 35,55" fill="none" stroke="#e61c1c" stroke-width="1"/></svg>
+          <span class="nex-label-text">NEX</span>
+          <div class="nex-bar-wrapper"><div class="nex-bar-fill" style="width: 80%;"></div></div>
+          <span class="nex-percentage">80 %</span>
+        </div>
+      </header>
+
+      <div id="view-dashboard" class="view-section active">
+        <div class="dashboard-grid">
+          
+          <section class="panel attributes-panel">
+            <div class="panel-header panel-header-attr Ph-spread">
+              <div class="ph-left">
+                <svg viewBox="0 0 50 50" width="20" height="20" class="attr-header-sigil"><circle cx="25" cy="25" r="22" fill="none" stroke="#e61c1c" stroke-width="2" stroke-dasharray="4 2" opacity="0.8"/><circle cx="25" cy="25" r="16" fill="none" stroke="#e61c1c" stroke-width="1"/><line x1="25" y1="5" x2="25" y2="45" stroke="#e61c1c" stroke-width="1.5"/><line x1="5" y1="25" x2="45" y2="25" stroke="#e61c1c" stroke-width="1.5"/><circle cx="25" cy="25" r="4" fill="#e61c1c"/></svg>ATRIBUTOS
+              </div>
+              <button class="eh-btn" id="btn-edit-attributes" title="Editar Atributos">
+                <svg class="gear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </button>
+            </div>
+            
+            <div class="attributes-ring">
+              <svg class="pentagram-svg" viewBox="0 0 300 300"><defs><filter id="red-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="blur" /><feComposite in="SourceGraphic" in2="blur" operator="over" /></filter></defs><g filter="url(#red-glow)"><circle cx="150" cy="150" r="130" stroke="#8a1414" stroke-width="1" fill="none" opacity="0.3"/><circle cx="150" cy="150" r="115" stroke="#e61c1c" stroke-width="2" fill="none" stroke-dasharray="5 15 2 8 12 6" opacity="0.5"/><circle cx="150" cy="150" r="105" stroke="#8a1414" stroke-width="1" fill="none" opacity="0.4"/><polygon points="150,240 55,90 245,90" stroke="#e61c1c" stroke-width="1.5" fill="none" opacity="0.4"/><polygon points="150,30 250,200 50,200" stroke="#e61c1c" stroke-width="1" fill="none" opacity="0.3"/><circle cx="150" cy="150" r="75" stroke="#e61c1c" stroke-width="1.5" fill="none" opacity="0.7"/><circle cx="150" cy="150" r="65" stroke="#8a1414" stroke-width="1" fill="none" opacity="0.8"/><polygon points="150,95 100,175 200,175" stroke="#e61c1c" stroke-width="2" fill="none" opacity="0.9"/><polygon points="150,110 115,165 185,165" stroke="#e61c1c" stroke-width="1" fill="none" opacity="0.6"/><circle cx="150" cy="150" r="18" stroke="#e61c1c" stroke-width="1.5" fill="none"/><circle cx="150" cy="150" r="6" fill="#e61c1c"/><line x1="150" y1="20" x2="150" y2="75" stroke="#e61c1c" stroke-width="1" opacity="0.5"/><line x1="150" y1="225" x2="150" y2="280" stroke="#e61c1c" stroke-width="1" opacity="0.5"/><line x1="30" y1="105" x2="80" y2="125" stroke="#e61c1c" stroke-width="1" opacity="0.5"/><line x1="270" y1="105" x2="220" y2="125" stroke="#e61c1c" stroke-width="1" opacity="0.5"/></g></svg>
+              <div class="attr-node node-agi" title="Rolar Agilidade"><span class="attr-abbr">AGI</span><span class="attr-val" id="attr-agi-val">6</span><span class="attr-name">AGILIDADE</span></div>
+              <div class="attr-node node-int" title="Rolar Intelecto"><span class="attr-abbr">INT</span><span class="attr-val" id="attr-int-val">1</span><span class="attr-name">INTELECTO</span></div>
+              <div class="attr-node node-vig" title="Rolar Vigor"><span class="attr-abbr">VIG</span><span class="attr-val" id="attr-vig-val">1</span><span class="attr-name">VIGOR</span></div>
+              <div class="attr-node node-pre" title="Rolar Presença"><span class="attr-abbr">PRE</span><span class="attr-val" id="attr-pre-val">4</span><span class="attr-name">PRESENÇA</span></div>
+              <div class="attr-node node-for" title="Rolar Força"><span class="attr-abbr">FOR</span><span class="attr-val" id="attr-for-val">1</span><span class="attr-name">FORÇA</span></div>
+            </div>
+            
+            <div class="status-bars-grid">
+              <div class="status-box origin-box"><span class="status-label">ORIGEM</span><span class="status-text">Inventor Paranormal <span class="arrow">▼</span></span><span class="status-label mt">CLASSE</span><span class="status-text">Combatente <span class="arrow">▼</span></span><span class="status-label mt">TRILHA</span><span class="status-text">Guerreiro <span class="arrow">▼</span></span></div>
+              <div class="status-box main-status" data-status="pv">
+                <div class="status-header">PV</div>
+                <div class="status-value-container">
+                  <div class="status-math-group"><span class="status-current" title="Calcular Dano com RD automática (ex: -55)">128</span><span class="status-max-display">/ 128</span></div>
+                  <input type="text" class="status-input" placeholder="- ou +">
+                </div>
+                <div class="status-desc">PONTOS DE VIDA</div>
+                <div class="status-extra">+ 32 EXTRA | RD 22</div>
+              </div>
+              <div class="status-box main-status" data-status="san">
+                <div class="status-header">SAN</div>
+                <div class="status-value-container">
+                  <div class="status-math-group"><span class="status-current" title="Calcular Sanidade (ex: -5)">57</span><span class="status-max-display">/ 57</span></div>
+                  <input type="text" class="status-input" placeholder="- ou +">
+                </div>
+                <div class="status-desc">SANIDADE</div><div class="status-extra">+ 0 EXTRA</div>
+              </div>
+              <div class="status-box main-status" data-status="pe">
+                <div class="status-header">PE</div>
+                <div class="status-value-container">
+                  <div class="status-math-group"><span class="status-current" title="Calcular Esforço (ex: -2)">112</span><span class="status-max-display">/ 112</span></div>
+                  <input type="text" class="status-input" placeholder="- ou +">
+                </div>
+                <div class="status-desc">PONTOS DE ESFORÇO</div><div class="status-extra">+ 16 EXTRA</div>
+              </div>
+            </div>
+
+            <div class="defenses-grid">
+               <div class="defense-box"><span class="def-label">DEFESA</span><span class="def-value">16</span></div><div class="defense-box"><span class="def-label">ESQUIVA</span><span class="def-value">31</span></div><div class="defense-box"><span class="def-label">PROTEÇÃO</span><span class="def-value">-</span></div>
+            </div>
+          </section>
+
+          <section class="panel skills-panel">
+            <div class="panel-header panel-header-attr">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <svg viewBox="0 0 50 50" width="20" height="20" class="attr-header-sigil"><circle cx="25" cy="25" r="22" fill="none" stroke="#e61c1c" stroke-width="2" stroke-dasharray="4 2" opacity="0.8"/><polygon points="25,5 40,40 10,40" fill="none" stroke="#e61c1c" stroke-width="1.5"/><circle cx="25" cy="25" r="4" fill="#e61c1c"/></svg>PERÍCIAS
+              </div>
+            </div>
+            
+            <div class="skills-controls">
+              <div class="search-wrapper"><svg viewBox="0 0 24 24" width="12" height="12" stroke="#9e8e8e" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="text" placeholder="Buscar perícia..." class="search-input" id="skills-search"></div>
+              <div class="tabs" id="skills-tabs">
+                <span class="tab active" data-filter="TODAS">TODAS</span>
+                <span class="tab" data-filter="TREINADO">TREINADO</span>
+                <span class="tab" data-filter="EXPERT">EXPERT</span>
+              </div>
+            </div>
+            
+            <div class="skills-list-header"><span class="sl-name">PERÍCIA</span><span class="sl-bonus">BÔNUS</span><span class="sl-level">NÍVEL</span></div>
+            
+            <div class="skills-list" id="dynamic-skills-list"></div>
+            
+            <button class="roll-btn btn-add-new-skill" id="btn-add-skill" style="margin-top: 15px; font-size: 10px; padding: 6px; border-style: dashed;">+ NOVA PERÍCIA</button>
+            <div class="skills-footer"><span>* Penalidade de carga.</span><span>** Somente treinada.</span></div>
+          </section>
+
+          <section class="panel combat-panel">
+            <div class="panel-header panel-header-attr Ph-spread">
+              <div class="ph-left"><svg viewBox="0 0 50 50" width="20" height="20" class="attr-header-sigil"><path d="M10 40 L40 10 M15 10 L40 10 L40 35" fill="none" stroke="#e61c1c" stroke-width="2"/></svg>COMBATE RÁPIDO</div>
+              <button class="eh-btn" id="btn-edit-weapon" title="Editar Arma Principal">
+                <svg class="gear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </button>
+            </div>
+            
+            <div class="weapon-header-flex">
+              <div class="w-tag-group"><span class="weapon-tag">ARMA EQUIPADA</span><h4 id="weapon-name-val" class="weapon-name">Florete Vibrante</h4></div>
+              <span id="weapon-type-val" class="weapon-type-tag">CORPO A CORPO</span>
+            </div>
+            
+            <div class="weapon-details-body">
+              <div class="weapon-image-container"><img id="weapon-img-val" src="/src/florete.png" alt="Arma" onerror="this.style.display='none'"></div>
+              <div class="weapon-stats-list">
+                <div class="w-stat-row"><span class="w-stat-lbl">DANO</span><span id="weapon-stat-dano" class="w-stat-val">d8 + 12</span></div>
+                <div class="w-stat-row"><span class="w-stat-lbl">CRÍTICO</span><span id="weapon-stat-crit" class="w-stat-val">14 / x</span></div>
+                <div class="w-stat-row"><span class="w-stat-lbl">ALCANCE</span><span id="weapon-stat-range" class="w-stat-val">Corpo a Corpo</span></div>
+              </div>
+            </div>
+            <button class="roll-btn" id="btn-roll-weapon"><svg viewBox="0 0 50 50" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.5"><polygon points="25,2 45,15 45,35 25,48 5,35 5,15" /><polygon points="25,2 25,48" /><polygon points="5,15 45,15" /><polygon points="5,35 45,35" /><polygon points="25,2 5,15 25,48" /><polygon points="25,2 45,15 25,48" /></svg>ROLAR ATAQUE</button>
+            
+            <div class="roll-result">
+              <div class="result-header-bar">RESULTADO</div>
+              <div class="result-math-container">
+                <div class="d20-container">
+                  <svg viewBox="0 0 100 100" class="d20-svg"><defs><linearGradient id="d20-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff" /><stop offset="40%" stop-color="#dfc5c5" /><stop offset="100%" stop-color="#c94040" /></linearGradient><filter id="d20-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.8" result="blur" /><feComposite in="SourceGraphic" in2="blur" operator="over" /></filter></defs><g stroke="url(#d20-grad)" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="url(#d20-glow)"><polygon points="48,8 88,28 90,72 52,92 18,80 16,35" stroke-width="2"/><polygon points="32,33 72,33 52,78" stroke-width="1.8"/><line x1="48" y1="8" x2="32" y2="33" stroke-width="1.2" opacity="0.85"/><line x1="48" y1="8" x2="72" y2="33" stroke-width="1.2" opacity="0.85"/><line x1="88" y1="28" x2="72" y2="33" stroke-width="1.2" opacity="0.85"/><line x1="90" y1="72" x2="72" y2="33" stroke-width="1.2" opacity="0.85"/><line x1="90" y1="72" x2="52" y2="78" stroke-width="1.2" opacity="0.85"/><line x1="52" y1="92" x2="52" y2="78" stroke-width="1.2" opacity="0.85"/><line x1="18" y1="80" x2="52" y2="78" stroke-width="1.2" opacity="0.85"/><line x1="18" y1="80" x2="32" y2="33" stroke-width="1.2" opacity="0.85"/><line x1="16" y1="35" x2="32" y2="33" stroke-width="1.2" opacity="0.85"/><g stroke-width="1" opacity="0.9"><path d="M 50,18 C 54,18 54,23 50,23 C 48,23 48,20 50,20" /><path d="M 33,18 L 27,24" /><circle cx="25" cy="26" r="0.8" fill="url(#d20-grad)"/><path d="M 20,45 L 24,50 L 20,55 L 24,60" /><path d="M 32,58 L 38,65 L 32,70 L 28,62 Z" /><path d="M 38,85 Q 42,80 46,85" /><path d="M 62,83 C 65,80 68,80 68,83" /><path d="M 75,58 C 70,58 70,64 75,64 C 78,64 78,60 75,60" /><path d="M 82,42 L 80,50" /><circle cx="80" cy="54" r="0.8" fill="url(#d20-grad)"/><path d="M 68,24 L 74,18" /></g></g></svg>
+                  <span class="d20-value" id="d20-value-display">18</span>
+                </div>
+                <div class="math-equation" id="math-equation-display"></div>
+              </div>
+              <div class="success-alert" id="success-alert-display"><span class="alert-title"></span><span class="alert-sub"></span></div>
+            </div>
+            
+            <div class="defenses-section">
+              <div class="resistances">
+                <h5 class="def-header"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#e61c1c" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path></svg>RESISTÊNCIAS</h5>
+                <div class="res-row"><div class="res-name-col"><svg viewBox="0 0 24 24" width="10" height="10" stroke="#9e8e8e" fill="none"><line x1="4" y1="20" x2="20" y2="4"></line></svg> CORTE</div><span class="res-val">0</span></div>
+                <div class="res-row"><div class="res-name-col"><svg viewBox="0 0 24 24" width="10" height="10" stroke="#9e8e8e" fill="none"><circle cx="12" cy="12" r="10"></circle></svg> PERFURAÇÃO</div><span class="res-val">0</span></div>
+                <div class="res-row"><div class="res-name-col"><svg viewBox="0 0 24 24" width="10" height="10" stroke="#9e8e8e" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> IMPACTO</div><span class="res-val">0</span></div>
+              </div>
+              <div class="protections">
+                <h5 class="def-header">PROTEÇÕES</h5>
+                <div class="shield-container"><svg viewBox="0 0 100 110" class="shield-svg"><path d="M50 5 L90 20 L90 60 Q90 90 50 105 Q10 90 10 60 L10 20 Z" fill="rgba(10, 2, 2, 0.6)" stroke="#c2a678" stroke-width="1.5"/><path d="M50 10 L83 23 L83 58 Q83 85 50 98 Q17 85 17 58 L17 23 Z" fill="none" stroke="#c2a678" stroke-width="0.5" opacity="0.6"/></svg><span class="shield-value">16</span></div>
+              </div>
+            </div>
+            <div class="saving-throws">
+              <div class="st-header-row"><span class="def-section-label">DEFESAS</span><span class="esquiva-label">ESQUIVA <strong class="esquiva-val">31</strong></span></div>
+              <div class="saves-grid">
+                <div class="save-box"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9e8e8e"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg><div class="save-texts"><span class="save-name">FORTITUDE</span><span class="save-val">22</span></div></div>
+                <div class="save-box"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9e8e8e"><path d="M12 2L2 7l10 5 10-5-10-5z"></path></svg><div class="save-texts"><span class="save-name">REFLEXOS</span><span class="save-val">15</span></div></div>
+                <div class="save-box"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9e8e8e"><circle cx="12" cy="12" r="10"></circle></svg><div class="save-texts"><span class="save-name">VONTADE</span><span class="save-val">19</span></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="view-inventario" class="view-section">
+        <div class="notes-main-header">
+          <svg viewBox="0 0 24 24" width="28" height="28" class="notes-header-icon" fill="none" stroke="#9e8e8e" stroke-width="1.5"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/><path d="M12 12v2"/></svg>
+          <h2 class="notes-main-title">INVENTÁRIO</h2>
+        </div>
+
+        <div class="panel inventory-container">
+          <div class="inv-header">
+            <div class="inv-space-tracker">
+               <span>ESPAÇOS UTILIZADOS: <strong id="inv-space-used">0</strong> / <span id="inv-space-max" contenteditable="true" spellcheck="false" class="editable-space">10</span></span>
+               <div class="nex-bar-bg"><div class="nex-bar-fill inv-bar-fill" id="inv-space-bar" style="width: 0%;"></div></div>
+            </div>
+            <button class="n-btn-novo" id="btn-add-item">+ ADICIONAR ITEM</button>
+          </div>
+          
+          <div class="inv-list-header">
+             <span class="ih-name">NOME DO ITEM</span>
+             <span class="ih-cat">CATEGORIA</span>
+             <span class="ih-space">ESPAÇO</span>
+             <span class="ih-action"></span>
+          </div>
+          
+          <div class="inv-list" id="dynamic-inventory-list">
+             </div>
+        </div>
+      </div>
+
+      <div id="view-anotacoes" class="view-section">
+        <div class="notes-main-header">
+          <svg viewBox="0 0 50 50" width="28" height="28" class="notes-header-icon"><path d="M10,10 L40,10 L40,40 L10,40 Z" fill="none" stroke="#9e8e8e" stroke-width="1.5" opacity="0.6"/><path d="M15,20 L35,20 M15,25 L35,25 M15,30 L25,30" stroke="#9e8e8e" stroke-width="1.5" opacity="0.6"/><path d="M35,35 L45,25" stroke="#9e8e8e" stroke-width="2"/><polygon points="45,25 48,22 45,19 42,22" fill="none" stroke="#9e8e8e" stroke-width="1.5"/></svg>
+          <h2 class="notes-main-title">ANOTAÇÕES</h2>
+        </div>
+
+        <div class="notes-columns">
+          <div class="panel notes-panel-notebooks">
+            <div class="n-head"><span class="n-title">CADERNOS</span><button class="n-btn-novo">+ NOVO</button></div>
+            <div class="notebook-list"><div class="notebook-item active-nb"><svg viewBox="0 0 24 24" class="nb-icon" fill="none" stroke="#e61c1c" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/><path d="M16 13h-8M16 17h-8M10 9H8"/></svg><span class="nb-name">Resumo da Missão</span></div></div>
+            <div class="notebooks-footer"><svg viewBox="0 0 100 100" class="n-bg-sigil"><circle cx="50" cy="50" r="45" fill="none" stroke="#e61c1c" stroke-width="1"/></svg><div class="storage-info"><span>ESPAÇO UTILIZADO</span><span>8.2 MB / 100 MB</span></div><div class="storage-bar"><div class="storage-fill" style="width: 8.2%;"></div></div></div>
+          </div>
+
+          <div class="panel notes-col-list">
+            <div class="nl-head-top"><div class="nl-title-area"><h3 id="current-notebook-title">RESUMO DA MISSÃO</h3><span class="nl-count">0 notas</span></div><div class="nl-actions"><button class="n-btn-novo" id="btn-nova-nota">+ NOVA NOTA</button></div></div>
+            <div class="note-cards-container"></div>
+          </div>
+
+          <div class="panel notes-col-editor">
+            <div class="editor-header">
+              <div class="eh-titles"><h2 id="editor-title" contenteditable="true" spellcheck="false" data-placeholder="Título da Nota...">Nova Nota</h2><div class="eh-meta"><span id="editor-date">CRIADA EM: HOJE</span></div></div>
+              <div class="eh-actions"><button class="eh-btn btn-delete" id="btn-delete-note" title="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button></div>
+            </div>
+            <div class="editor-body" id="editor-content" contenteditable="true" spellcheck="false" data-placeholder="Comece a escrever sua anotação aqui..."></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay modal-editor" id="modal-item-editor">
+    <div class="modal-content modal-edit-small">
+      <button class="modal-close modal-cancel-btn">&times;</button>
+      <div class="modal-header-edit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c2a678" stroke-width="2"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/><path d="M12 12v2"/></svg><span>ADICIONAR ITEM</span></div>
+      <div class="modal-body-edit">
+        <label>NOME DO ITEM:</label>
+        <input type="text" id="in-item-name" placeholder="Ex: Mochila Militar">
+        <label>CATEGORIA:</label>
+        <select id="in-item-cat" class="modal-select">
+          <option value="0">Categoria 0</option>
+          <option value="I">Categoria I</option>
+          <option value="II">Categoria II</option>
+          <option value="III">Categoria III</option>
+          <option value="IV">Categoria IV</option>
+        </select>
+        <label>ESPAÇOS (Peso):</label>
+        <input type="number" id="in-item-space" placeholder="Ex: 2">
+      </div>
+      <div class="modal-footer-edit">
+        <button class="btn-cancel modal-cancel-btn">CANCELAR</button>
+        <button class="btn-save" id="btn-save-item">SALVAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay modal-editor" id="modal-attributes-editor"><div class="modal-content modal-edit-small"><button class="modal-close modal-cancel-btn">&times;</button><div class="modal-header-edit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#e61c1c" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon></svg><span>EDITAR ATRIBUTOS</span></div><div class="modal-body-edit form-grid-weapon"><div style="display:flex; flex-direction:column; gap:5px;"><label>AGILIDADE (AGI):</label><input type="number" id="in-attr-agi" value="6"></div><div style="display:flex; flex-direction:column; gap:5px;"><label>INTELECTO (INT):</label><input type="number" id="in-attr-int" value="1"></div><div style="display:flex; flex-direction:column; gap:5px;"><label>VIGOR (VIG):</label><input type="number" id="in-attr-vig" value="1"></div><div style="display:flex; flex-direction:column; gap:5px;"><label>PRESENÇA (PRE):</label><input type="number" id="in-attr-pre" value="4"></div><div style="display:flex; flex-direction:column; gap:5px; grid-column: span 2;"><label>FORÇA (FOR):</label><input type="number" id="in-attr-for" value="1"></div></div><div class="modal-footer-edit"><button class="btn-cancel modal-cancel-btn">CANCELAR</button><button class="btn-save" id="btn-save-attributes">SALVAR</button></div></div></div>
+  <div class="modal-overlay modal-editor" id="modal-avatar-editor"><div class="modal-content modal-edit-small"><button class="modal-close modal-cancel-btn">&times;</button><div class="modal-header-edit"><span>MUDAR FOTO</span></div><div class="modal-body-edit"><label>URL DA IMAGEM:</label><input type="text" id="in-avatar-url"></div><div class="modal-footer-edit"><button class="btn-cancel modal-cancel-btn">CANCELAR</button><button class="btn-save" id="btn-save-avatar">SALVAR</button></div></div></div>
+  <div class="modal-overlay modal-editor" id="modal-weapon-editor"><div class="modal-content"><button class="modal-close modal-cancel-btn">&times;</button><div class="modal-header-edit"><span>EDITAR ARMA PRINCIPAL</span></div><div class="modal-body-edit form-grid-weapon"><label class="full-w">NOME DA ARMA:</label><input type="text" id="in-weapon-name" class="full-w"><label class="full-w">URL DA IMAGEM:</label><input type="text" id="in-weapon-url" class="full-w"><label>DANO:</label><input type="text" id="in-weapon-dano"><label>CRÍTICO:</label><input type="text" id="in-weapon-crit"><label class="full-w">ALCANCE:</label><input type="text" id="in-weapon-range" class="full-w"></div><div class="modal-footer-edit"><button class="btn-cancel modal-cancel-btn">CANCELAR</button><button class="btn-save" id="btn-save-weapon">SALVAR</button></div></div></div>
+  <div class="modal-overlay modal-editor" id="modal-skill-editor"><div class="modal-content modal-edit-small"><button class="modal-close modal-cancel-btn">&times;</button><div class="modal-header-edit"><span id="modal-skill-title">EDITAR PERÍCIA</span></div><div class="modal-body-edit"><input type="hidden" id="in-skill-id"><label>NOME:</label><input type="text" id="in-skill-name"><label>BÔNUS:</label><input type="number" id="in-skill-bonus"><label>NÍVEL:</label><select id="in-skill-level" class="modal-select"><option value="NÃO TREINADO">Não Treinado</option><option value="TREINADO">Treinado</option><option value="VETERANO">Veterano</option><option value="EXPERT">Expert</option></select></div><div class="modal-footer-edit"><button class="btn-delete" id="btn-delete-skill" style="margin-right:auto;">EXCLUIR</button><button class="btn-cancel modal-cancel-btn">CANCELAR</button><button class="btn-save" id="btn-save-skill">SALVAR</button></div></div></div>
+  
+  <div class="modal-overlay" id="details-modal"><div class="modal-content"><button class="modal-close" id="modal-close-btn">&times;</button><div class="modal-header"><div class="modal-icon" id="modal-icon"></div><div class="modal-titles"><span class="modal-tag" id="modal-tag">CATEGORIA</span><h3 id="modal-title">Nome do Item</h3></div></div><div class="modal-body" id="modal-body"><p>Descrição vai aqui.</p></div></div></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

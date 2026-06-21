@@ -1,0 +1,58 @@
+name: "Release da Ficha"
+
+on:
+  push:
+    tags:
+      - 'v*' # Ele só vai compilar quando você enviar uma tag (ex: v1.0.0)
+
+jobs:
+  publish-tauri:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macos-latest, ubuntu-22.04, windows-latest]
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Instalar dependências no Linux (Ubuntu)
+      - name: Instalar dependências (Ubuntu)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.0-dev libappindicator3-dev librsvg2-dev patchelf
+
+      # Instalar o Node.js
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Instalar o Rust
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      # Cache do Rust para acelerar futuras compilações
+      - name: Rust Cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      # Instalar as dependências do seu projeto (Vite/TypeScript)
+      - name: Install Frontend Dependencies
+        run: npm install
+
+      # Comando mágico do Tauri que compila e faz o upload pro GitHub Releases
+      - name: Build Tauri App
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: app-v__VERSION__ # Vai usar a versão que está no seu tauri.conf.json
+          releaseName: 'Ficha Ordem Paranormal v__VERSION__'
+          releaseBody: 'Veja as novidades deste lançamento.'
+          releaseDraft: false
+          prerelease: false
